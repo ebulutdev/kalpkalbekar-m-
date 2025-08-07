@@ -1,0 +1,637 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    overflow: hidden;
+    background: linear-gradient(45deg, #ff006e, #8338ec, #3a86ff, #ff006e);
+    background-size: 400% 400%;
+    animation: gradientShift 8s ease infinite;
+    height: 100vh;
+    width: 100vw;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.background-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Enhanced blinking background effect */
+.background-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 70%);
+    animation: enhancedBlink 2s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes enhancedBlink {
+    0%, 100% { 
+        opacity: 0.3; 
+        transform: scale(1);
+    }
+    50% { 
+        opacity: 0.9; 
+        transform: scale(1.05);
+    }
+}
+
+/* Main heart container with floating animation */
+.main-heart-container {
+    position: relative;
+    z-index: 10;
+    animation: containerFloat 6s ease-in-out infinite;
+}
+
+@keyframes containerFloat {
+    0%, 100% { 
+        transform: translateY(0px) rotate(0deg); 
+    }
+    25% { 
+        transform: translateY(-15px) rotate(2deg); 
+    }
+    50% { 
+        transform: translateY(-10px) rotate(0deg); 
+    }
+    75% { 
+        transform: translateY(-5px) rotate(-2deg); 
+    }
+}
+
+/* Enhanced main heart */
+.heart-main {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    animation: enhancedHeartbeat 2.5s ease-in-out infinite;
+    filter: drop-shadow(0 0 30px rgba(255, 0, 110, 0.8));
+}
+
+/* More defined heart shape */
+.heart-inner {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #ff006e 0%, #ff1744 25%, #e91e63 50%, #ad1457 75%, #ff006e 100%);
+    background-size: 200% 200%;
+    /* Much more defined heart shape */
+    clip-path: path('M150,50 C120,20 80,20 50,50 C20,80 20,120 50,150 L150,250 L250,150 C280,120 280,80 250,50 C220,20 180,20 150,50 Z');
+    animation: heartColorShift 5s ease-in-out infinite, heartGlow 3s ease-in-out infinite;
+    border: 6px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 
+        0 0 50px rgba(255, 0, 110, 1), 
+        inset 0 0 40px rgba(255, 255, 255, 0.3),
+        0 0 100px rgba(255, 0, 110, 0.6),
+        inset 0 0 20px rgba(255, 182, 193, 0.4);
+    position: relative;
+}
+
+/* Heart inner glow effect */
+.heart-inner::before {
+    content: '';
+    position: absolute;
+    top: 10%;
+    left: 15%;
+    width: 30%;
+    height: 25%;
+    background: radial-gradient(ellipse, rgba(255, 255, 255, 0.6) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: innerGlow 2.5s ease-in-out infinite;
+}
+
+@keyframes innerGlow {
+    0%, 100% { 
+        opacity: 0.4; 
+        transform: scale(1);
+    }
+    50% { 
+        opacity: 0.8; 
+        transform: scale(1.2);
+    }
+}
+
+@keyframes heartColorShift {
+    0%, 100% { 
+        background-position: 0% 50%;
+        filter: hue-rotate(0deg);
+    }
+    25% { 
+        background-position: 50% 0%;
+        filter: hue-rotate(10deg);
+    }
+    50% { 
+        background-position: 100% 50%;
+        filter: hue-rotate(0deg);
+    }
+    75% { 
+        background-position: 50% 100%;
+        filter: hue-rotate(-10deg);
+    }
+}
+
+.heart-glow {
+    position: absolute;
+    width: 140%;
+    height: 140%;
+    top: -20%;
+    left: -20%;
+    background: radial-gradient(
+        circle, 
+        rgba(255, 0, 110, 0.8) 0%, 
+        rgba(255, 0, 110, 0.4) 30%,
+        rgba(255, 0, 110, 0.2) 60%,
+        transparent 80%
+    );
+    animation: enhancedGlowPulse 3s ease-in-out infinite;
+    z-index: -1;
+    border-radius: 50%;
+}
+
+@keyframes enhancedHeartbeat {
+    0%, 100% { 
+        transform: scale(1) rotate(0deg); 
+        filter: drop-shadow(0 0 30px rgba(255, 0, 110, 0.8));
+    }
+    25% { 
+        transform: scale(1.15) rotate(1deg); 
+        filter: drop-shadow(0 0 50px rgba(255, 0, 110, 1));
+    }
+    50% { 
+        transform: scale(1.1) rotate(0deg); 
+        filter: drop-shadow(0 0 40px rgba(255, 0, 110, 0.9));
+    }
+    75% { 
+        transform: scale(1.2) rotate(-1deg); 
+        filter: drop-shadow(0 0 60px rgba(255, 0, 110, 1));
+    }
+}
+
+@keyframes heartGlow {
+    0%, 100% { 
+        filter: brightness(1) drop-shadow(0 0 20px rgba(255, 0, 110, 0.8)) saturate(1);
+        box-shadow: 
+            0 0 50px rgba(255, 0, 110, 1), 
+            inset 0 0 40px rgba(255, 255, 255, 0.3),
+            0 0 100px rgba(255, 0, 110, 0.6);
+    }
+    50% { 
+        filter: brightness(1.4) drop-shadow(0 0 50px rgba(255, 0, 110, 1)) saturate(1.3);
+        box-shadow: 
+            0 0 80px rgba(255, 0, 110, 1), 
+            inset 0 0 60px rgba(255, 255, 255, 0.5),
+            0 0 150px rgba(255, 0, 110, 0.8);
+    }
+}
+
+@keyframes enhancedGlowPulse {
+    0%, 100% { 
+        opacity: 0.6; 
+        transform: scale(1) rotate(0deg);
+    }
+    25% { 
+        opacity: 0.9; 
+        transform: scale(1.3) rotate(90deg);
+    }
+    50% { 
+        opacity: 0.8; 
+        transform: scale(1.2) rotate(180deg);
+    }
+    75% { 
+        opacity: 1; 
+        transform: scale(1.4) rotate(270deg);
+    }
+}
+
+/* Enhanced pulse rings */
+.heart-pulse {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 300px;
+    height: 300px;
+    border: 6px solid rgba(255, 0, 110, 0.9);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    animation: enhancedPulse 4s ease-out infinite;
+    box-shadow: 
+        0 0 30px rgba(255, 0, 110, 0.8),
+        inset 0 0 20px rgba(255, 0, 110, 0.3);
+}
+
+.heart-pulse:nth-child(2) {
+    animation-delay: 1s;
+    border-color: rgba(233, 30, 99, 0.8);
+    box-shadow: 
+        0 0 30px rgba(233, 30, 99, 0.8),
+        inset 0 0 20px rgba(233, 30, 99, 0.3);
+}
+
+.heart-pulse:nth-child(3) {
+    animation-delay: 2s;
+    border-color: rgba(173, 20, 87, 0.7);
+    box-shadow: 
+        0 0 30px rgba(173, 20, 87, 0.8),
+        inset 0 0 20px rgba(173, 20, 87, 0.3);
+}
+
+@keyframes enhancedPulse {
+    0% {
+        transform: translate(-50%, -50%) scale(0.8);
+        opacity: 1;
+        border-width: 6px;
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.5);
+        opacity: 0.6;
+        border-width: 3px;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(2.5);
+        opacity: 0;
+        border-width: 1px;
+    }
+}
+
+/* Enhanced floating hearts */
+.floating-hearts {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.heart-small {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #ff006e, #ff1744, #e91e63);
+    background-size: 200% 200%;
+    /* More defined small heart shape */
+    clip-path: path('M20,8 C16,4 12,4 8,8 C4,12 4,16 8,20 L20,32 L32,20 C36,16 36,12 32,8 C28,4 24,4 20,8 Z');
+    animation: enhancedFloat 6s ease-in-out infinite, heartColorShift 4s ease-in-out infinite;
+    opacity: 0.9;
+    border: 4px solid rgba(255, 255, 255, 1);
+    box-shadow: 
+        0 0 25px rgba(255, 0, 110, 0.9),
+        0 0 50px rgba(255, 0, 110, 0.5),
+        inset 0 0 15px rgba(255, 255, 255, 0.3);
+    filter: drop-shadow(0 0 10px rgba(255, 0, 110, 0.8));
+}
+
+.heart-small:nth-child(odd) {
+    animation-duration: 7s;
+    background: linear-gradient(135deg, #e91e63, #ad1457, #880e4f);
+}
+
+.heart-small:nth-child(even) {
+    animation-duration: 5s;
+    background: linear-gradient(135deg, #ff1744, #d81b60, #c2185b);
+}
+
+.heart-small:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+.heart-small:nth-child(2) { top: 20%; right: 15%; animation-delay: 1s; }
+.heart-small:nth-child(3) { top: 60%; left: 5%; animation-delay: 2s; }
+.heart-small:nth-child(4) { top: 70%; right: 10%; animation-delay: 3s; }
+.heart-small:nth-child(5) { top: 30%; left: 20%; animation-delay: 4s; }
+.heart-small:nth-child(6) { top: 80%; left: 30%; animation-delay: 5s; }
+.heart-small:nth-child(7) { top: 15%; left: 60%; animation-delay: 0.5s; }
+.heart-small:nth-child(8) { top: 45%; right: 5%; animation-delay: 1.5s; }
+.heart-small:nth-child(9) { top: 85%; right: 25%; animation-delay: 2.5s; }
+.heart-small:nth-child(10) { top: 5%; right: 40%; animation-delay: 3.5s; }
+
+@keyframes enhancedFloat {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg) scale(1);
+        opacity: 0.7;
+        filter: drop-shadow(0 0 10px rgba(255, 0, 110, 0.8));
+    }
+    25% {
+        transform: translateY(-25px) rotate(90deg) scale(1.1);
+        opacity: 1;
+        filter: drop-shadow(0 0 20px rgba(255, 0, 110, 1));
+    }
+    50% {
+        transform: translateY(-30px) rotate(180deg) scale(0.9);
+        opacity: 0.9;
+        filter: drop-shadow(0 0 15px rgba(255, 0, 110, 0.9));
+    }
+    75% {
+        transform: translateY(-15px) rotate(270deg) scale(1.2);
+        opacity: 0.8;
+        filter: drop-shadow(0 0 25px rgba(255, 0, 110, 1));
+    }
+}
+
+/* Enhanced sparkles */
+.sparkles {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.sparkle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: linear-gradient(45deg, #fff, #ffd700, #fff);
+    border-radius: 50%;
+    animation: enhancedSparkle 3s ease-in-out infinite;
+    box-shadow: 
+        0 0 15px #fff, 
+        0 0 30px #ffd700, 
+        0 0 45px #fff,
+        0 0 60px rgba(255, 215, 0, 0.5);
+}
+
+/* Enhanced heart sparkles */
+.heart-sparkle {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    background: linear-gradient(135deg, #ff006e, #ff1744, #ffd700);
+    background-size: 200% 200%;
+    /* More defined heart sparkle shape */
+    clip-path: path('M8,3 C6,1 4,1 2,3 C0,5 0,7 2,9 L8,15 L14,9 C16,7 16,5 14,3 C12,1 10,1 8,3 Z');
+    animation: enhancedHeartSparkle 4s ease-in-out infinite, heartColorShift 3s ease-in-out infinite;
+    box-shadow: 
+        0 0 25px rgba(255, 0, 110, 1), 
+        0 0 50px rgba(255, 215, 0, 0.8),
+        inset 0 0 10px rgba(255, 255, 255, 0.5);
+    border: 3px solid rgba(255, 255, 255, 1);
+    filter: drop-shadow(0 0 15px rgba(255, 0, 110, 0.9));
+}
+
+@keyframes enhancedHeartSparkle {
+    0%, 100% {
+        opacity: 0;
+        transform: scale(0) rotate(0deg) translateZ(0px);
+        background-position: 0% 50%;
+    }
+    25% {
+        opacity: 1;
+        transform: scale(1.3) rotate(90deg) translateZ(20px);
+        background-position: 50% 0%;
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1) rotate(180deg) translateZ(10px);
+        background-position: 100% 50%;
+    }
+    75% {
+        opacity: 0.8;
+        transform: scale(0.8) rotate(270deg) translateZ(30px);
+        background-position: 50% 100%;
+    }
+}
+
+@keyframes enhancedSparkle {
+    0%, 100% {
+        opacity: 0;
+        transform: scale(0) rotate(0deg);
+        background: linear-gradient(45deg, #fff, #ffd700, #fff);
+    }
+    25% {
+        opacity: 1;
+        transform: scale(1.5) rotate(90deg);
+        background: linear-gradient(45deg, #ffd700, #fff, #ff69b4);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1) rotate(180deg);
+        background: linear-gradient(45deg, #ff69b4, #ffd700, #fff);
+    }
+    75% {
+        opacity: 0.7;
+        transform: scale(1.2) rotate(270deg);
+        background: linear-gradient(45deg, #fff, #ff69b4, #ffd700);
+    }
+}
+
+/* Heart sparkles container */
+.heart-sparkles {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* Heart sparkle positions with enhanced distribution */
+.heart-sparkle:nth-child(1) { top: 5%; left: 15%; animation-delay: 0s; }
+.heart-sparkle:nth-child(2) { top: 12%; right: 20%; animation-delay: 0.3s; }
+.heart-sparkle:nth-child(3) { top: 25%; left: 8%; animation-delay: 0.6s; }
+.heart-sparkle:nth-child(4) { top: 35%; right: 12%; animation-delay: 0.9s; }
+.heart-sparkle:nth-child(5) { top: 45%; left: 25%; animation-delay: 1.2s; }
+.heart-sparkle:nth-child(6) { top: 55%; right: 35%; animation-delay: 1.5s; }
+.heart-sparkle:nth-child(7) { top: 65%; left: 45%; animation-delay: 1.8s; }
+.heart-sparkle:nth-child(8) { top: 75%; right: 25%; animation-delay: 2.1s; }
+.heart-sparkle:nth-child(9) { top: 85%; left: 35%; animation-delay: 2.4s; }
+.heart-sparkle:nth-child(10) { top: 15%; left: 75%; animation-delay: 2.7s; }
+.heart-sparkle:nth-child(11) { top: 25%; right: 65%; animation-delay: 3s; }
+.heart-sparkle:nth-child(12) { top: 35%; left: 85%; animation-delay: 3.3s; }
+.heart-sparkle:nth-child(13) { top: 45%; right: 55%; animation-delay: 3.6s; }
+.heart-sparkle:nth-child(14) { top: 55%; left: 65%; animation-delay: 3.9s; }
+.heart-sparkle:nth-child(15) { top: 65%; right: 45%; animation-delay: 4.2s; }
+
+/* Enhanced sparkle positions */
+.sparkle:nth-child(1) { top: 15%; left: 25%; animation-delay: 0s; }
+.sparkle:nth-child(2) { top: 25%; right: 30%; animation-delay: 0.2s; }
+.sparkle:nth-child(3) { top: 35%; left: 70%; animation-delay: 0.4s; }
+.sparkle:nth-child(4) { top: 45%; right: 20%; animation-delay: 0.6s; }
+.sparkle:nth-child(5) { top: 55%; left: 15%; animation-delay: 0.8s; }
+.sparkle:nth-child(6) { top: 65%; right: 60%; animation-delay: 1s; }
+.sparkle:nth-child(7) { top: 75%; left: 45%; animation-delay: 1.2s; }
+.sparkle:nth-child(8) { top: 85%; right: 15%; animation-delay: 1.4s; }
+.sparkle:nth-child(9) { top: 10%; left: 80%; animation-delay: 1.6s; }
+.sparkle:nth-child(10) { top: 20%; right: 70%; animation-delay: 1.8s; }
+.sparkle:nth-child(11) { top: 30%; left: 90%; animation-delay: 2s; }
+.sparkle:nth-child(12) { top: 40%; right: 80%; animation-delay: 2.2s; }
+.sparkle:nth-child(13) { top: 50%; left: 35%; animation-delay: 2.4s; }
+.sparkle:nth-child(14) { top: 60%; right: 45%; animation-delay: 2.6s; }
+.sparkle:nth-child(15) { top: 70%; left: 85%; animation-delay: 2.8s; }
+
+/* Enhanced title container */
+.title-container {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    z-index: 20;
+}
+
+.title {
+    font-size: 3.5rem;
+    font-weight: bold;
+    background: linear-gradient(45deg, #fff, #ff69b4, #ffd700, #fff);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: enhancedTitleGlow 2s ease-in-out infinite, gradientShift 4s ease infinite;
+    margin-bottom: 15px;
+    filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.8));
+}
+
+.subtitle {
+    font-size: 1.4rem;
+    color: rgba(255, 255, 255, 0.95);
+    text-shadow: 
+        0 0 15px rgba(255, 255, 255, 0.8),
+        0 0 30px rgba(255, 105, 180, 0.6);
+    animation: enhancedSubtitlePulse 3s ease-in-out infinite;
+    font-weight: 500;
+}
+
+@keyframes enhancedTitleGlow {
+    0%, 100% {
+        filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.8));
+        transform: translateX(-50%) scale(1);
+    }
+    50% {
+        filter: drop-shadow(0 0 40px rgba(255, 255, 255, 1)) drop-shadow(0 0 60px rgba(255, 105, 180, 0.8));
+        transform: translateX(-50%) scale(1.05);
+    }
+}
+
+@keyframes enhancedSubtitlePulse {
+    0%, 100% { 
+        opacity: 0.9; 
+        transform: scale(1);
+        text-shadow: 
+            0 0 15px rgba(255, 255, 255, 0.8),
+            0 0 30px rgba(255, 105, 180, 0.6);
+    }
+    50% { 
+        opacity: 1; 
+        transform: scale(1.02);
+        text-shadow: 
+            0 0 25px rgba(255, 255, 255, 1),
+            0 0 50px rgba(255, 105, 180, 0.8);
+    }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .heart-main {
+        width: 200px;
+        height: 200px;
+    }
+    
+    .heart-pulse {
+        width: 200px;
+        height: 200px;
+    }
+    
+    .title {
+        font-size: 2.5rem;
+    }
+    
+    .subtitle {
+        font-size: 1.1rem;
+    }
+    
+    .heart-small {
+        width: 30px;
+        height: 30px;
+    }
+    
+    .heart-sparkle {
+        width: 12px;
+        height: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .heart-main {
+        width: 150px;
+        height: 150px;
+    }
+    
+    .heart-pulse {
+        width: 150px;
+        height: 150px;
+    }
+    
+    .title {
+        font-size: 2rem;
+    }
+    
+    .subtitle {
+        font-size: 1rem;
+    }
+    
+    .heart-small {
+        width: 25px;
+        height: 25px;
+    }
+    
+    .heart-sparkle {
+        width: 10px;
+        height: 10px;
+    }
+}
+
+/* Enhanced click effects */
+.click-sparkle {
+    background: linear-gradient(45deg, #ffd700, #ffed4e, #fff);
+    box-shadow: 
+        0 0 20px #ffd700, 
+        0 0 40px #ffd700, 
+        0 0 60px #ffd700,
+        0 0 80px rgba(255, 215, 0, 0.5);
+    animation-duration: 2s;
+}
+
+.click-heart-sparkle {
+    background: linear-gradient(135deg, #ffd700, #ffed4e, #ff69b4);
+    box-shadow: 
+        0 0 30px rgba(255, 215, 0, 1), 
+        0 0 60px rgba(255, 215, 0, 0.8),
+        inset 0 0 20px rgba(255, 255, 255, 0.7);
+    border: 3px solid rgba(255, 255, 255, 1);
+    animation-duration: 3s;
+    transform: scale(1.5);
+}
+
+/* Additional heart beat effect for main heart on hover */
+.heart-main:hover {
+    animation: intensiveHeartbeat 3s ease-in-out infinite;
+}
+
+@keyframes intensiveHeartbeat {
+    0%, 100% { 
+        transform: scale(1); 
+        filter: drop-shadow(0 0 30px rgba(255, 0, 110, 0.8));
+    }
+    25% { 
+        transform: scale(1.25); 
+        filter: drop-shadow(0 0 60px rgba(255, 0, 110, 1));
+    }
+    50% { 
+        transform: scale(1.15); 
+        filter: drop-shadow(0 0 50px rgba(255, 0, 110, 0.9));
+    }
+    75% { 
+        transform: scale(1.3); 
+        filter: drop-shadow(0 0 70px rgba(255, 0, 110, 1));
+    }
+}
