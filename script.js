@@ -28,11 +28,23 @@ class HeartAnimationSystem {
         const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
         const debugInfo = gl.getExtension('WEBGL_debug_renderer_info');
         
+        // Mobile detection
+        const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || 
+                        window.innerWidth <= 768 || 
+                        ('ontouchstart' in window);
+        
+        // Battery optimization
+        const isLowPowerMode = navigator.getBattery ? 
+            navigator.getBattery().then(battery => battery.level < 0.2) : 
+            Promise.resolve(false);
+        
         return {
-            isHighPerformance: navigator.hardwareConcurrency > 4,
+            isHighPerformance: navigator.hardwareConcurrency > 4 && !isMobile,
             supportsWebGL: !!gl,
             devicePixelRatio: window.devicePixelRatio || 1,
-            maxParticles: navigator.hardwareConcurrency > 4 ? 100 : 50
+            maxParticles: isMobile ? 30 : (navigator.hardwareConcurrency > 4 ? 100 : 50),
+            isMobile: isMobile,
+            isLowPowerMode: isLowPowerMode
         };
     }
 
@@ -256,31 +268,63 @@ class HeartAnimationSystem {
 
     setupTouchEvents() {
         let touchStartTime = 0;
+        let touchStartX = 0;
+        let touchStartY = 0;
+        let isScrolling = false;
         
         document.addEventListener('touchstart', (e) => {
             touchStartTime = Date.now();
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+            isScrolling = false;
+            e.preventDefault();
+        }, { passive: false });
+
+        document.addEventListener('touchmove', (e) => {
+            const touch = e.touches[0];
+            const deltaX = Math.abs(touch.clientX - touchStartX);
+            const deltaY = Math.abs(touch.clientY - touchStartY);
+            
+            // Detect if user is trying to scroll
+            if (deltaX > 10 || deltaY > 10) {
+                isScrolling = true;
+            }
+            
             e.preventDefault();
         }, { passive: false });
 
         document.addEventListener('touchend', (e) => {
             const touchDuration = Date.now() - touchStartTime;
             const touch = e.changedTouches[0];
+            const deltaX = Math.abs(touch.clientX - touchStartX);
+            const deltaY = Math.abs(touch.clientY - touchStartY);
             
-            if (touchDuration < 200) {
-                // Quick tap
-                this.createAdvancedClickEffect(touch.clientX, touch.clientY);
-            } else if (touchDuration > 1000) {
-                // Long press
-                this.createSpecialEffect(touch.clientX, touch.clientY);
+            // Only trigger effects if not scrolling and within reasonable distance
+            if (!isScrolling && deltaX < 50 && deltaY < 50) {
+                if (touchDuration < 300) {
+                    // Quick tap
+                    this.createAdvancedClickEffect(touch.clientX, touch.clientY);
+                } else if (touchDuration > 800) {
+                    // Long press
+                    this.createSpecialEffect(touch.clientX, touch.clientY);
+                }
             }
             
             e.preventDefault();
         }, { passive: false });
 
-        // Prevent scrolling
-        document.addEventListener('touchmove', (e) => {
+        // Handle multi-touch gestures
+        document.addEventListener('gesturestart', (e) => {
             e.preventDefault();
-        }, { passive: false });
+        });
+
+        document.addEventListener('gesturechange', (e) => {
+            e.preventDefault();
+        });
+
+        document.addEventListener('gestureend', (e) => {
+            e.preventDefault();
+        });
     }
 
     setupResizeHandler() {
@@ -357,7 +401,7 @@ class HeartAnimationSystem {
     }
 
     createAdvancedClickEffect(x, y) {
-        const sparkleCount = this.performanceMode.isHighPerformance ? 12 : 6;
+        const sparkleCount = this.performanceMode.isMobile ? 6 : (this.performanceMode.isHighPerformance ? 12 : 6);
         
         for (let i = 0; i < sparkleCount; i++) {
             setTimeout(() => {
@@ -365,7 +409,7 @@ class HeartAnimationSystem {
                 if (i % 3 === 0) {
                     this.createClickHeartSparkle(x, y, i);
                 }
-            }, i * 50);
+            }, i * (this.performanceMode.isMobile ? 100 : 50));
         }
     }
 
@@ -409,6 +453,9 @@ class HeartAnimationSystem {
     }
 
     createCursorTrail(x, y) {
+        // Disable cursor trail on mobile for better performance
+        if (this.performanceMode.isMobile) return;
+        
         if (Math.random() > 0.7) { // Reduce frequency for performance
             const trail = document.createElement('div');
             trail.className = 'cursor-trail';
@@ -548,8 +595,8 @@ class HeartAnimationSystem {
                 const fps = Math.round((frameCount * 1000) / (currentTime - lastTime));
                 
                 if (fps < 30) {
-                    this.performanceMode.maxParticles = Math.max(10, this.performanceMode.maxParticles - 10);
-                } else if (fps > 50) {
+                    this.performanceMode.maxParticles = Math.max(5, this.performanceMode.maxParticles - 10);
+                } else if (fps > 50 && !this.performanceMode.isMobile) {
                     this.performanceMode.maxParticles = Math.min(100, this.performanceMode.maxParticles + 5);
                 }
                 
@@ -561,6 +608,21 @@ class HeartAnimationSystem {
         };
         
         checkPerformance();
+        
+        // Mobile-specific optimizations
+        if (this.performanceMode.isMobile) {
+            // Reduce animation complexity on mobile
+            this.performanceMode.maxParticles = Math.min(this.performanceMode.maxParticles, 20);
+            
+            // Battery optimization
+            if (navigator.getBattery) {
+                navigator.getBattery().then(battery => {
+                    if (battery.level < 0.2) {
+                        this.performanceMode.maxParticles = 10;
+                    }
+                });
+            }
+        }
     }
 
     // Utility functions
@@ -727,6 +789,61 @@ document.addEventListener('DOMContentLoaded', () => {
     document.addEventListener('mousemove', (e) => {
         window.mousePosition = { x: e.clientX, y: e.clientY };
     });
+
+    // Auto-play background music with custom loop (15-60 seconds)
+    const backgroundMusic = document.getElementById('background-music');
+    if (backgroundMusic) {
+        // Custom loop settings
+        const loopStartTime = 15; // 15 seconds
+        const loopEndTime = 60;   // 60 seconds
+        
+        // Try to play music automatically
+        const playMusic = async () => {
+            try {
+                // Set volume to a reasonable level (0.7 = 70%)
+                backgroundMusic.volume = 0.7;
+                
+                // Set initial position to loop start
+                backgroundMusic.currentTime = loopStartTime;
+                
+                // Attempt to play the music
+                await backgroundMusic.play();
+                console.log('🎵 Tove Lo music started playing automatically! (Loop: 15-60s)');
+                
+                // Add custom timeupdate listener for looping
+                backgroundMusic.addEventListener('timeupdate', () => {
+                    // If music reaches the end of the loop, jump back to start
+                    if (backgroundMusic.currentTime >= loopEndTime) {
+                        backgroundMusic.currentTime = loopStartTime;
+                        console.log('🎵 Loop: Jumping back to 15 seconds');
+                    }
+                });
+                
+                backgroundMusic.addEventListener('error', (e) => {
+                    console.error('🎵 Music playback error:', e);
+                });
+                
+            } catch (error) {
+                console.log('🎵 Auto-play blocked by browser. User interaction required to start music.');
+                
+                // Add a click listener to start music on first user interaction
+                const startMusicOnInteraction = () => {
+                    backgroundMusic.currentTime = loopStartTime;
+                    backgroundMusic.play().then(() => {
+                        console.log('🎵 Music started on user interaction! (Loop: 15-60s)');
+                        document.removeEventListener('click', startMusicOnInteraction);
+                        document.removeEventListener('touchstart', startMusicOnInteraction);
+                    }).catch(err => console.log('Could not start music:', err));
+                };
+                
+                document.addEventListener('click', startMusicOnInteraction);
+                document.addEventListener('touchstart', startMusicOnInteraction);
+            }
+        };
+        
+        // Start playing music
+        playMusic();
+    }
 
     // Global error handling
     window.addEventListener('error', (e) => {

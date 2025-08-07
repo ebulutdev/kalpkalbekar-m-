@@ -529,50 +529,21 @@ body {
     }
 }
 
-/* Responsive design */
+/* Enhanced Mobile Responsive Design */
 @media (max-width: 768px) {
     .heart-main {
-        width: 200px;
-        height: 200px;
+        width: 180px;
+        height: 180px;
     }
     
     .heart-pulse {
-        width: 200px;
-        height: 200px;
+        width: 180px;
+        height: 180px;
     }
     
     .title {
-        font-size: 2.5rem;
-    }
-    
-    .subtitle {
-        font-size: 1.1rem;
-    }
-    
-    .heart-small {
-        width: 30px;
-        height: 30px;
-    }
-    
-    .heart-sparkle {
-        width: 12px;
-        height: 12px;
-    }
-}
-
-@media (max-width: 480px) {
-    .heart-main {
-        width: 150px;
-        height: 150px;
-    }
-    
-    .heart-pulse {
-        width: 150px;
-        height: 150px;
-    }
-    
-    .title {
-        font-size: 2rem;
+        font-size: 2.2rem;
+        margin-bottom: 8px;
     }
     
     .subtitle {
@@ -580,13 +551,225 @@ body {
     }
     
     .heart-small {
-        width: 25px;
-        height: 25px;
+        width: 28px;
+        height: 28px;
     }
     
     .heart-sparkle {
         width: 10px;
         height: 10px;
+    }
+    
+    /* Mobile touch optimizations */
+    .heart-inner {
+        border: 3px solid rgba(255, 255, 255, 0.9);
+        box-shadow: 
+            0 0 30px rgba(255, 0, 110, 1), 
+            inset 0 0 20px rgba(255, 255, 255, 0.3),
+            0 0 60px rgba(255, 0, 110, 0.6);
+    }
+    
+    .heart-small {
+        border: 2px solid rgba(255, 255, 255, 1);
+        box-shadow: 
+            0 0 15px rgba(255, 0, 110, 0.9),
+            0 0 30px rgba(255, 0, 110, 0.5);
+    }
+    
+    /* Reduce animation intensity for mobile */
+    .heart-main {
+        animation: enhancedHeartbeat 3s ease-in-out infinite;
+    }
+    
+    .heart-inner {
+        animation: heartColorShift 6s ease-in-out infinite, heartGlow 4s ease-in-out infinite;
+    }
+    
+    .heart-glow {
+        animation: enhancedGlowPulse 4s ease-in-out infinite;
+    }
+    
+    .heart-pulse {
+        animation: enhancedPulse 5s ease-out infinite;
+    }
+}
+
+@media (max-width: 480px) {
+    .heart-main {
+        width: 140px;
+        height: 140px;
+    }
+    
+    .heart-pulse {
+        width: 140px;
+        height: 140px;
+    }
+    
+    .title {
+        font-size: 1.8rem;
+        margin-bottom: 6px;
+    }
+    
+    .subtitle {
+        font-size: 0.9rem;
+    }
+    
+    .heart-small {
+        width: 22px;
+        height: 22px;
+    }
+    
+    .heart-sparkle {
+        width: 8px;
+        height: 8px;
+    }
+    
+    /* Further reduce animations for small screens */
+    .heart-main {
+        animation: enhancedHeartbeat 4s ease-in-out infinite;
+    }
+    
+    .heart-inner {
+        animation: heartColorShift 8s ease-in-out infinite, heartGlow 5s ease-in-out infinite;
+    }
+    
+    .heart-glow {
+        animation: enhancedGlowPulse 5s ease-in-out infinite;
+    }
+    
+    .heart-pulse {
+        animation: enhancedPulse 6s ease-out infinite;
+    }
+    
+    /* Optimize floating hearts for small screens */
+    .heart-small {
+        animation: enhancedFloat 8s ease-in-out infinite, heartColorShift 6s ease-in-out infinite;
+    }
+    
+    .heart-sparkle {
+        animation: enhancedHeartSparkle 5s ease-in-out infinite, heartColorShift 4s ease-in-out infinite;
+    }
+}
+
+/* Mobile-specific optimizations */
+@media (max-width: 360px) {
+    .heart-main {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .heart-pulse {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .title {
+        font-size: 1.5rem;
+    }
+    
+    .subtitle {
+        font-size: 0.8rem;
+    }
+    
+    .heart-small {
+        width: 18px;
+        height: 18px;
+    }
+    
+    .heart-sparkle {
+        width: 6px;
+        height: 6px;
+    }
+}
+
+/* Touch-friendly optimizations */
+@media (hover: none) and (pointer: coarse) {
+    /* Disable hover effects on touch devices */
+    .heart-main:hover {
+        animation: enhancedHeartbeat 2.5s ease-in-out infinite;
+    }
+    
+    .heart-small:hover {
+        transform: scale(1);
+    }
+    
+    /* Increase touch targets */
+    .heart-main {
+        min-height: 44px;
+        min-width: 44px;
+    }
+    
+    .heart-small {
+        min-height: 32px;
+        min-width: 32px;
+    }
+    
+    /* Optimize for touch scrolling */
+    body {
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: none;
+    }
+}
+
+/* Landscape orientation optimizations */
+@media (max-width: 768px) and (orientation: landscape) {
+    .heart-main {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .heart-pulse {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .title {
+        font-size: 1.5rem;
+        top: 10px;
+    }
+    
+    .subtitle {
+        font-size: 0.8rem;
+    }
+    
+    .heart-small {
+        width: 20px;
+        height: 20px;
+    }
+    
+    .heart-sparkle {
+        width: 8px;
+        height: 8px;
+    }
+}
+
+/* High DPI display optimizations */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .heart-inner {
+        border-width: 2px;
+    }
+    
+    .heart-small {
+        border-width: 1px;
+    }
+    
+    .heart-sparkle {
+        border-width: 1px;
+    }
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .heart-main,
+    .heart-inner,
+    .heart-glow,
+    .heart-pulse,
+    .heart-small,
+    .heart-sparkle,
+    .sparkle {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 }
 
